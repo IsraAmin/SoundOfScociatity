@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>رفع الصورة</title>
+</head>
+<body>
+  <input type="file" id="imgInput">
+  <button onclick="sendImage()">رفع الصورة</button>
+  <br>
+  <img id="preview" style="max-width: 300px; margin-top: 10px; display: none;">
+
+  <script>
+    function sendImage() {
+      const file = document.getElementById("imgInput").files[0];
+      if (!file) return alert("اختاري صورة أولاً!");
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      fetch("/UploadImage.ashx", { // غيّري المسار لو الملف في مجلد آخر
+        method: "POST",
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+
+        if (data.status === "success") {
+          const img = document.getElementById("preview");
+          img.src = data.url;
+          img.style.display = "block";
+        }
+      })
+      .catch(err => console.error(err));
+    }
+  </script>
+</body>
+</html>

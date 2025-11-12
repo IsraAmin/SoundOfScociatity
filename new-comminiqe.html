@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بلاغ جديد</title>
+    <link rel="icon" type="image/png" href="imge/Logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+/* === CSS معدل === */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f8f9fa; padding: 20px; padding-bottom: 80px; }
+.header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.header-content { flex: 1; text-align: center; background-color: #195723; border-radius: 12px; padding: 15px; }
+.header h1 { color: #f0f0f0; margin-bottom: 5px; }
+.header-content p { color: #adb5bd; margin-bottom: 0; } 
+
+.report-form { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; text-align: center; }
+.form-group { margin-bottom: 25px; font-size: 25px; text-align: center; }
+.form-group label { display: block; margin-bottom: 10px; color: #333; font-weight: 500; font-size: 18px; }
+
+/* 🟢 إعدادات التجاوب لأزرار نوع البلاغ 🟢 */
+.category-grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    justify-content: center; 
+}
+.category-btn { 
+    /* الإعداد الافتراضي (الشاشات الصغيرة): زر واحد في الصف */
+    width: 100%; 
+    padding: 15px; 
+    border: 2px solid #e9ecef; 
+    border-radius: 10px; 
+    background: white; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    font-size: 16px; 
+    text-align: center;
+}
+.category-btn.active { border-color:#0c3a13; background: #0c3a13; color: white; }
+
+/* 🛑 Media Query 1 (الشاشات المتوسطة): زرين في الصف 🛑 */
+@media (min-width: 480px) {
+    .category-btn {
+        width: calc(50% - 7.5px); 
+    }
+}
+
+/* 🛑 Media Query 2 (الديسكتوب): 6 أزرار متراصة في صف واحد 🛑 */
+@media (min-width: 768px) {
+    .category-grid {
+        /* منع الأزرار من الانتقال لسطر جديد وإجبارها على التراص */
+        flex-wrap: nowrap; 
+        overflow-x: auto; 
+        justify-content: center;
+    }
+    .category-btn {
+        /* تحديد عرض كل زر ليكون سدس العرض تقريباً */
+        width: calc(16.666% - 12.5px); 
+        padding: 10px 8px; /* تقليل الـ padding لإعطاء مساحة */
+        font-size: 14px; /* تقليل حجم الخط للحجم المكتمل */
+        flex-shrink: 0;
+        flex-grow: 1; 
+        flex-basis: 0;
+    }
+}
+@media (min-width: 1200px) {
+    .category-btn {
+        padding: 15px;
+        font-size: 16px;
+    }
+}
+/* ------------------------------------------------ */
+/* 🛑 استعادة تنسيق شريط التنقل السفلي (NAV) الأصلي 🛑 */
+/* ------------------------------------------------ */
+textarea { width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; resize: vertical; min-height: 120px; font-size: 16px; }
+.image-upload { border: 2px dashed #ddd; border-radius: 10px; padding: 40px 20px; cursor: pointer; transition: all 0.3s; }
+.image-upload:hover { border-color: #0c3a13; background-color: #f5fff5; }
+.submit-btn { width: 100%; padding: 18px; background: #0c3a13; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.submit-btn:hover { background: #599b6a; transform: scale(1.01); }
+.submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+.bottom-nav { 
+    position: fixed; 
+    bottom: 0; 
+    right: 0; 
+    width: 100%; 
+    background: white; 
+    display: flex; 
+    justify-content: space-around; 
+    padding: 15px; 
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1); 
+    border-top: 1px solid #eee; 
+    z-index: 10; 
+}
+.nav-item { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-decoration: none; 
+    color: #666; 
+    font-size: 12px; 
+    gap: 5px; 
+}
+.nav-item.active { color: #0c3a13; }
+.nav-item i { font-size: 20px; }
+#messageBox { margin-top: 15px; font-size: 16px; padding: 10px; border-radius: 8px; display: none; }
+#messageBox.success { background: #d4edda; color: #155724; display: block; }
+#messageBox.error { background: #f8d7da; color: #721c24; display: block; }
+
+#reportImagePreview { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #eee; }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <h1>بلاغ جديد</h1>
+        <p>شارك مشكلتك أو اقتراحك مع المجتمع</p>
+    </div>
+</div>
+
+<form class="report-form" id="reportForm">
+    <div class="form-group">
+        <label>نوع البلاغ</label>
+        <div class="category-grid">
+            <div class="category-btn active" onclick="selectCategory(this)">صحي</div>
+            <div class="category-btn" onclick="selectCategory(this)">مواصلات</div>
+            <div class="category-btn" onclick="selectCategory(this)">بيئي</div>
+            <div class="category-btn" onclick="selectCategory(this)">تعليمي</div>
+            <div class="category-btn" onclick="selectCategory(this)">اجتماعي</div>
+            <div class="category-btn" onclick="selectCategory(this)">اقتراح</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="description">وصف المشكلة أو الاقتراح</label>
+        <textarea id="description" placeholder="اشرح المشكلة بالتفصيل..." required></textarea>
+            </div>
+
+    <div class="form-group">
+        <label>إضافة صورة</label>
+        <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+            <i class="fas fa-camera"></i>
+            <p>انقر لرفع صورة</p>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display:none;" >
+        <img id="reportImagePreview" width="200" style="margin-top:10px;display:none;">
+    </div>
+
+    <div class="form-group">
+        <label>الموقع</label>
+        <input type="text" id="locationInput" placeholder="أدخل الموقع أو المدينة" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;font-size:16px;">
+    </div>
+
+    <button type="submit" class="submit-btn">إرسال البلاغ</button>
+    <div id="messageBox"></div>
+</form>
+
+<nav class="bottom-nav">
+    <a href="Home.html" class="nav-item"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+    <a href="new-comminiqe.html" class="nav-item active"><i class="fas fa-plus-circle"></i><span>بلاغ جديد</span></a>
+    <a href="project.html" class="nav-item"><i class="fas fa-map"></i><span>المشاريع</span></a>
+    <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>ملفي</span></a>
+</nav>
+
+<script>
+// === دوال مساعدة ===
+function selectCategory(btn) {
+    document.querySelectorAll('.category-btn').forEach(item => item.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function displayMessage(message, type) {
+    const messageBox = document.getElementById('messageBox');
+    messageBox.textContent = message;
+    messageBox.className = type;
+    messageBox.style.display = "block";
+}
+
+// ----------------------------------------------------
+// 🖼️ دالة معاينة الصورة محليًا (لتحسين تجربة المستخدم)
+// ----------------------------------------------------
+document.getElementById('imageInput').addEventListener('change', function() {
+    const preview = document.getElementById('reportImagePreview');
+    const file = this.files[0];
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+    } else {
+        preview.style.display = 'none';
+        preview.src = '';
+    }
+});
+
+// ----------------------------------------------------
+// 📸 دالة رفع الصورة إلى الخادم والحصول على الرابط
+// ----------------------------------------------------
+async function uploadReportImage(token) {
+    const fileInput = document.getElementById('imageInput');
+    const file = fileInput?.files[0];
+
+    if (!file) {
+        return null; 
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    
+    try {
+        const response = await fetch("https://localhost:44303/api/reports/upload", {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + token 
+            },
+            body: formData
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            let errorMessage = "فشل رفع الصورة 🚫";
+            try {
+                const errorData = JSON.parse(errorText);
+                errorMessage = errorData.message || errorMessage;
+            } catch {
+                errorMessage = response.statusText;
+            }
+            throw new Error(errorMessage);
+        }
+
+        const result = await response.json();
+        console.log("تم رفع الصورة بنجاح. رابط الصورة:", result.fileUrl);
+
+        // 🎯 هذا هو رابط الويب الذي سيتم تخزينه في قاعدة البيانات
+        return result.fileUrl; 
+    } catch (error) {
+        console.error("خطأ أثناء رفع الصورة:", error);
+        throw new Error(`فشل رفع الصورة: ${error.message}`);
+    }
+}
+
+
+// ----------------------------------------------------
+// 🚀 دالة إرسال البلاغ (تستدعي دالة الرفع أولاً)
+// ----------------------------------------------------
+document.getElementById('reportForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const authData = JSON.parse(localStorage.getItem('authData'));
+    const token = authData ? authData.authToken : null;
+    
+    const submitBtn = document.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+
+    if (!token) {
+        displayMessage("الرجاء تسجيل الدخول أولاً لإرسال البلاغ.", "error");
+        submitBtn.disabled = false;
+        return;
+    }
+
+    try {
+        // 1. 📸 رفع الصورة أولاً والحصول على رابط الويب
+        const finalImageUrl = await uploadReportImage(token); 
+
+        // 2. تجميع بيانات البلاغ
+        const category = document.querySelector('.category-btn.active').textContent.trim();
+        const description = document.getElementById('description').value.trim();
+        const location = document.getElementById('locationInput').value.trim();
+
+        const reportData = {
+            Title: "بلاغ جديد",
+            Description: description,
+            Category: category,
+            Location: location,
+            ImageUrl: finalImageUrl // استخدام الرابط الذي أعاده الـ API
+        };
+
+        // 3. 🚀 إرسال البلاغ إلى API
+        const response = await fetch("https://localhost:44303/api/reports/create", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(reportData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            // معالجة أخطاء إنشاء البلاغ
+            throw new Error(data.message || "حدث خطأ أثناء رفع البلاغ.");
+        }
+
+        displayMessage(data.message || "تم رفع البلاغ بنجاح ✅", "success");
+
+        // 4. تخزين البلاغ الجديد (الذي يحتوي على ImageUrl) للعرض في Home.html
+        if (data.report) {
+            localStorage.setItem('newReportToDisplay', JSON.stringify(data.report));
+        }
+
+        setTimeout(() => window.location.href = "Home.html", 1000);
+
+    } catch (err) {
+        console.error(err);
+        displayMessage(err.message, "error");
+    } finally {
+        submitBtn.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>

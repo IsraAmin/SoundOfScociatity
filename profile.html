@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي </title>
+        <link rel="icon" type="image/png" href="imge/Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* ... جميع تنسيقات CSS كما هي ... */
+        :root {
+            --primary-color: #0c3a13;
+            --secondary-color: #599b6a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #2E86AB;
+            cursor: pointer;
+        }
+
+        .header h1 {
+            color: #0c3a13;
+            flex: 1;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-image {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-phone {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .side-imge{
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #0c3a13;
+            margin-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .points-section {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 4px solid #f39c12;
+        }
+
+        .points-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .points-count {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f39c12;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .badge-icon {
+            width: 50px;
+            height: 50px;
+            background: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .badge-name {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            direction: rtl;
+        }
+
+        .section-title {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .setting-item:hover {
+            background: #e9ecef;
+        }
+
+        .setting-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .setting-icon {
+            width: 40px;
+            height: 40px;
+            background: #0c3a13;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .setting-text h4 {
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .setting-text p {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .setting-toggle {
+            background: #ddd;
+            width: 50px;
+            height: 25px;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .setting-toggle.active {
+            background: #2E86AB;
+        }
+
+        .toggle-slider {
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            transition: right 0.3s;
+        }
+
+        .setting-toggle.active .toggle-slider {
+            right: 27px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top: 1px solid #eee;
+            z-index: 999;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            gap: 5px;
+        }
+
+        .nav-item.active {
+            color: #2E86AB;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+        
+        .status-message {
+            font-size: 14px; 
+            margin-top: 5px; 
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            margin-bottom: 20px;
+        }
+        .status-message.error {
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            background-color: #fcebeb;
+        }
+        .status-message.loading {
+            color: #333;
+            border: 1px solid #ccc;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <!-- <button class="back-btn" onclick="goBack()">
+            <a href="Home.html">
+            <i class="fas fa-arrow-right"></i>
+            </a>
+        </button> -->
+        <h1>الملف الشخصي</h1>
+    </div>
+
+    <div class="status-message loading" id="profileStatusMessage" style="display: none;">
+        <i class="fas fa-spinner fa-spin"></i> جاري تحميل البيانات...
+    </div>
+
+    <div class="profile-section">
+        <div class="profile-image">
+            <img src="imge/gilr.webp" class="side-imge" id="profileImage">
+        </div>
+        <h2 class="profile-name" id="userName"> جاري التحميل... </h2>
+        <p class="profile-phone" id="userPhone">...</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" id="reportsSent">٠</span>
+                <span class="stat-label">بلاغ مرسل</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="reportsSolved">٠</span>
+                <span class="stat-label">تم الحل</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="totalVotes">٠</span>
+                <span class="stat-label">تصويت ممنوح</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="points-section">
+        <div class="points-header">
+            <i class="fas fa-trophy" style="color: #f39c12;"></i>
+            <h3>النقاط والجوائز</h3>
+        </div>
+        <div class="points-count" id="userPoints"> جميع الجوائز </div> 
+        
+        <div class="badges-grid">
+            <div class="badge">
+                <div class="badge-icon" style="background: #e74c3c;">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <div class="badge-name">ناشط</div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon" style="background: #2E86AB;">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="badge-name">متميز</div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon" style="background: #27ae60;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="badge-name">مساهم</div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon" style="background: #9b59b6;">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="badge-name">متألق</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-section">
+        <h3 class="section-title">
+            <i class="fas fa-cog"></i>
+            الإعدادات العامة
+        </h3>
+
+        <div class="settings-list">
+            <div class="setting-item" onclick="changePassword()">
+                <div class="setting-info">
+                    <div class="setting-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="setting-text">
+                        <h4>تغيير كلمة المرور</h4>
+                        <p>تحديث كلمة المرور الحالية</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #666;"></i>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="setting-text">
+                        <h4>الحساب المجهول</h4>
+                        <p>إخفاء هويتك في البلاغات</p>
+                    </div>
+                </div>
+                <div class="setting-toggle" id="anonymousToggle" onclick="toggleAnonymous()">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="setting-text">
+                        <h4>الإشعارات</h4>
+                        <p>إدارة التنبيهات والإشعارات</p>
+                    </div>
+                </div>
+                <div class="setting-toggle active" id="notificationsToggle" onclick="toggleNotifications()">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+
+            <div class="setting-item" onclick="changeLanguage()">
+                <div class="setting-info">
+                    <div class="setting-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="setting-text">
+                        <h4>اللغة</h4>
+                        <p>العربية / English</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #666;"></i>
+            </div>
+
+            <div class="setting-item" onclick="showPrivacyPolicy()">
+                <div class="setting-info">
+                    <div class="setting-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="setting-text">
+                        <h4>سياسة الخصوصية</h4>
+                        <p>شروط الاستخدام والخصوصية</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left" style="color: #666;"></i>
+            </div>
+        </div>
+    </div>
+
+       <nav class="bottom-nav">
+          <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>ملفي</span>
+        </a>
+          <a href="project.html" class="nav-item">
+            <i class="fas fa-map"></i>
+            <span> المشاريع المنفذة </span>
+        </a>
+
+        <a href="new-comminiqe.html" class="nav-item ">
+            <i class="fas fa-plus-circle"></i>
+            <span>بلاغ جديد</span>
+        </a>
+      
+     
+         <a href="Home.html" class="nav-item">
+
+            <i class="fas fa-home"></i>
+            <span> الرئيسية </span>
+        </a>
+    </nav>
+    
+    <script>
+    const PROFILE_API_ENDPOINT = "https://localhost:44303/api/users/profile"; 
+
+    // 🎯 جلب عناصر HTML بواسطة الـ ID
+    const profileStatusMessage = document.getElementById('profileStatusMessage');
+    const userNameElement = document.getElementById('userName');
+    const userPhoneElement = document.getElementById('userPhone');
+    const reportsSentElement = document.getElementById('reportsSent');
+    const reportsSolvedElement = document.getElementById('reportsSolved');
+    // 🛑 يجب أن يكون هذا العنصر موجوداً في الصفحة
+    const totalVotesElement = document.getElementById('totalVotes'); 
+
+    async function fetchUserProfile() {
+        // **********************************************
+        // 🛠️ تم التعديل هنا لقراءة بيانات المصادقة (authData) بشكل صحيح
+        // **********************************************
+        
+        const authDataJson = localStorage.getItem('authData');
+        let userId = null;
+
+        if (!authDataJson) {
+            // إذا لم يكن هناك بيانات مصادقة بالأساس
+            profileStatusMessage.textContent = "❌ يرجى تسجيل الدخول أولاً.";
+            profileStatusMessage.classList.add('error');
+            profileStatusMessage.style.display = 'block';
+            return;
+        }
+
+        try {
+            const authData = JSON.parse(authDataJson);
+            userId = authData.currentUserId; // 🛑 استخراج الـ ID من الكائن
+        } catch (e) {
+            console.error("Failed to parse authData:", e);
+            profileStatusMessage.textContent = "❌ خطأ في تنسيق بيانات المستخدم المخزنة. يرجى إعادة تسجيل الدخول.";
+            profileStatusMessage.classList.add('error');
+            profileStatusMessage.style.display = 'block';
+            return;
+        }
+
+        if (!userId) {
+            profileStatusMessage.textContent = "❌ معلومات المستخدم مفقودة. يرجى إعادة تسجيل الدخول.";
+            profileStatusMessage.classList.add('error');
+            profileStatusMessage.style.display = 'block';
+            return;
+        }
+        
+        profileStatusMessage.textContent = "⏳ جاري تحميل البيانات...";
+        profileStatusMessage.classList.remove('error');
+        profileStatusMessage.style.display = 'block';
+
+        try {
+            const response = await fetch(`${PROFILE_API_ENDPOINT}/${userId}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+                // ملاحظة: إذا كان الـ API يتطلب توكيناً لـ GetProfile، يجب إضافته هنا
+            });
+
+            if (!response.ok) {
+                throw new Error(`فشل HTTP: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // ✅ تحديث جميع البيانات
+            userNameElement.textContent = data.Username || 'مستخدم المنصة';
+            userPhoneElement.textContent = data.Phone || data.Email || 'غير متوفر';
+            reportsSentElement.textContent = data.ReportsSent || 0;
+            reportsSolvedElement.textContent = data.ReportsSolved || 0;
+            // 🛑🛑 الإصلاح هنا: استخدام حقل VotesCount مباشرة لتحديث الواجهة 🛑🛑
+            totalVotesElement.textContent = data.VotesCount || 0;
+            
+            profileStatusMessage.style.display = 'none';
+
+        } catch (err) {
+            console.error("Error fetching profile:", err);
+            profileStatusMessage.textContent = `⚠️ خطأ في تحميل البيانات: ${err.message}`;
+            profileStatusMessage.classList.add('error');
+            profileStatusMessage.style.display = 'block';
+        }
+    }
+
+    window.onload = fetchUserProfile;
+    
+    // دوال الأزرار
+    function goBack() { window.history.back(); }
+    function changePassword() { console.log("Changing password..."); }
+    function toggleAnonymous() { 
+        document.getElementById('anonymousToggle').classList.toggle('active');
+        console.log("Anonymous mode toggled.");
+    }
+    function toggleNotifications() { 
+        document.getElementById('notificationsToggle').classList.toggle('active');
+        console.log("Notifications toggled.");
+    }
+    function changeLanguage() { console.log("Changing language..."); }
+    function showPrivacyPolicy() { console.log("Showing privacy policy..."); }
+    </script>
+
+</body>
+</html>

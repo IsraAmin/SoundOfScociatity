@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - صوت المجتمع</title>
+        <link rel="icon" type="image/png" href="imge/Logo.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* (كود CSS لم يتغير) */
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+        body { background-color:#f8f9fa; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;}
+        .signup-container { background:white; border-radius:20px; box-shadow:0 15px 40px rgba(0,0,0,0.2); padding:40px; width:100%; max-width:500px;}
+        .logo { text-align:center; margin-bottom:30px;}
+        .logo i { font-size:50px; color:#2ed660; margin-bottom:15px;}
+        .logo h1 { color:#0c3a13; margin-bottom:10px;}
+        .logo p { color:#666;}
+        .form-group { margin-bottom:20px;}
+        .form-group label { display:block; margin-bottom:8px; color:#333; font-weight:500;}
+        .input-with-icon { position:relative;}
+        .input-with-icon i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#666;}
+        .input-with-icon input, .input-with-icon select { width:100%; padding:15px 15px 15px 45px; border:2px solid #e9ecef; border-radius:10px; font-size:16px; transition:all 0.3s;}
+        .input-with-icon input:focus, .input-with-icon select:focus { outline:none; border-color:#0c3a13; box-shadow:0 0 0 3px rgba(46,134,171,0.1);}
+        .password-strength { margin-top:5px; height:4px; background:#e9ecef; border-radius:2px; overflow:hidden;}
+        .strength-bar { height:100%; width:0%; transition:width 0.3s, background 0.3s;}
+        .strength-weak { width:33%; background:#e74c3c;}
+        .strength-medium { width:66%; background:#f39c12;}
+        .strength-strong { width:100%; background:#27ae60;}
+        .checkbox-group { display:flex; align-items:flex-start; gap:10px; margin-bottom:25px;}
+        .checkbox-group input { margin-top:3px;}
+        .checkbox-group label { font-size:14px; color:#666; line-height:1.4;}
+        .submit-btn { width:100%; padding:16px; background:linear-gradient(135deg,#aa6f8f,#3cc74f); color:white; border:none; border-radius:10px; font-size:18px; font-weight:600; cursor:pointer; transition:all 0.3s; margin-bottom:20px;}
+        .submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(46,134,171,0.3);}
+        .submit-btn:disabled { background:#ccc; cursor:not-allowed; transform:none; box-shadow:none;}
+        .login-link { text-align:center; color:#706969;}
+        .login-link a { color:#3cc74f; text-decoration:none; font-weight:500;}
+        .error-message { color:#e74c3c; font-size:14px; margin-top:5px; display:none;}
+        .success-message { color:#27ae60; font-size:14px; margin-top:5px; display:none; text-align:center; margin-bottom:15px;}
+        .input-with-icon select { appearance:none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat:no-repeat; background-position:left 15px center; background-size:15px;}
+    </style>
+</head>
+
+<body>
+    <div class="signup-container">
+        <div class="logo">
+            <i class="fas fa-users"></i>
+            <h1>إنشاء حساب جديد</h1>
+            <p>انضم إلى مجتمع صوت المجتمع</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            تم إنشاء الحساب بنجاح!
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                <div class="error-message" id="nameError">الاسم يجب أن يحتوي على 3 أحرف على الأقل</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+                <div class="error-message" id="emailError">أدخل بريد إلكتروني صحيح</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">رقم الهاتف</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="phone" placeholder="0113267415" required>
+                </div>
+                <div class="error-message" id="phoneError">أدخل رقم هاتف صحيح</div>
+            </div>
+
+            <div class="form-group">
+                <label for="state">الولاية</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="state" required>
+                        <option value="">اختر ولايتك</option>
+                        <option value="الخرطوم">الخرطوم</option>
+                        <option value="الشمالية">الشمالية</option>
+                        <option value="نهر النيل">نهر النيل</option>
+                        <option value="كسلا">كسلا</option>
+                        <option value="البحر الأحمر">البحر الأحمر</option>
+                        <option value="القضارف">القضارف</option>
+                        <option value="الجزيرة">الجزيرة</option>
+                        <option value="سنار">سنار</option>
+                        <option value="النيل الأبيض">النيل الأبيض</option>
+                        <option value="النيل الأزرق">النيل الأزرق</option>
+                        <option value="غرب دارفور">غرب دارفور</option>
+                        <option value="جنوب دارفور">جنوب دارفور</option>
+                        <option value="شمال دارفور">شمال دارفور</option>
+                        <option value="شرق دارفور">شرق دارفور</option>
+                        <option value="وسط دارفور">وسط دارفور</option>
+                        <option value="شمال كردفان">شمال كردفان</option>
+                        <option value="جنوب كردفان">جنوب كردفان</option>
+                        <option value="غرب كردفان">غرب كردفان</option>
+                    </select>
+                </div>
+                <div class="error-message" id="stateError">يجب اختيار الولاية</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="كلمة المرور (8 أحرف على الأقل)" required>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar" id="passwordStrength"></div>
+                </div>
+                <div class="error-message" id="passwordError">كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">تأكيد كلمة المرور</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                </div>
+                <div class="error-message" id="confirmPasswordError">كلمات المرور غير متطابقة</div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="agreeTerms" required>
+                <label for="agreeTerms">
+                    أوافق على شروط الاستخدام وسياسة الخصوصية
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-user-plus"></i>
+                تسجيل
+            </button>
+
+            <div class="login-link">
+                لديك حساب بالفعل؟ <a href="sign.html">سجل الدخول هنا</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const API_ENDPOINT = "https://localhost:44303/api/users/register"; // ⭐ تأكد من صحة هذا الرابط
+
+        const signupForm = document.getElementById('signupForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const passwordInput = document.getElementById('password');
+        const passwordStrength = document.getElementById('passwordStrength');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const successMessage = document.getElementById('successMessage');
+
+        // قوة كلمة المرور
+        passwordInput.addEventListener('input', function () {
+            const password = this.value;
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/\d/)) strength++;
+            if (password.match(/[^a-zA-Z\d]/)) strength++;
+            passwordStrength.className = 'strength-bar';
+            if (strength > 0) {
+                if (strength <= 2) passwordStrength.classList.add('strength-weak');
+                else if (strength === 3) passwordStrength.classList.add('strength-medium');
+                else passwordStrength.classList.add('strength-strong');
+            }
+        });
+
+        function showError(el){ el.style.display='block'; }
+        function hideError(el){ el.style.display='none'; }
+
+        function validateName(){ const n=document.getElementById('fullName').value; const e=document.getElementById('nameError'); if(n.length<3){showError(e); return false;} hideError(e); return true;}
+        function validateEmail(){ const e=document.getElementById('email').value; const er=document.getElementById('emailError'); const r=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; if(!r.test(e)){showError(er); return false;} hideError(er); return true;}
+        function validatePhone(){ const p=document.getElementById('phone').value; const e=document.getElementById('phoneError'); if(p.length<5){showError(e); return false;} hideError(e); return true;}
+        function validateState(){ const s=document.getElementById('state').value; const e=document.getElementById('stateError'); if(!s){showError(e); return false;} hideError(e); return true;}
+        function validatePassword(){ const p=document.getElementById('password').value; const e=document.getElementById('passwordError'); if(p.length<8){showError(e); return false;} hideError(e); return true;}
+        function validateConfirmPassword(){ const p=document.getElementById('password').value; const c=document.getElementById('confirmPassword').value; const e=document.getElementById('confirmPasswordError'); if(p!==c){showError(e); return false;} hideError(e); return true;}
+
+        document.getElementById('fullName').addEventListener('input',validateName);
+        document.getElementById('email').addEventListener('input',validateEmail);
+        document.getElementById('phone').addEventListener('input',validatePhone);
+        document.getElementById('state').addEventListener('change',validateState);
+        document.getElementById('password').addEventListener('input',validatePassword);
+        document.getElementById('confirmPassword').addEventListener('input',validateConfirmPassword);
+
+        // دالة عرض رسالة الخطأ المؤقتة في الفورم
+        function alertError(msg){
+            // إزالة أي رسالة خطأ سابقة قبل الإضافة
+            const existingError = signupForm.querySelector('.alert-error');
+            if (existingError) existingError.remove();
+
+            const box=document.createElement('div');
+            box.className='error-message alert-error';
+            box.style.display='block';
+            box.innerText=msg;
+            signupForm.prepend(box);
+            setTimeout(()=>{box.remove()},6000); // إزالة الرسالة بعد 6 ثواني
+        }
+        
+        signupForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            const valid = validateName() && validateEmail() && validatePhone() && validateState() && validatePassword() && validateConfirmPassword() && document.getElementById('agreeTerms').checked;
+            if(!valid) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إنشاء الحساب...';
+
+            const userData = {
+                // مهم: يجب أن تكون أسماء الحقول مطابقة لـ C# DTO (PascalCase)
+                Username: document.getElementById('fullName').value.trim(),
+                Email: document.getElementById('email').value.trim(),
+                Phone: document.getElementById('phone').value.trim(),
+                State: document.getElementById('state').value,
+                Password: document.getElementById('password').value,
+                ConfirmPassword: document.getElementById('confirmPassword').value,
+                ProfileImage: ""
+            };
+
+            fetch(API_ENDPOINT,{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(userData)
+            })
+            .then(res => {
+                // 🛑 نقطة التعديل الرئيسية: التحقق من حالة الـ HTTP
+                if (res.ok) {
+                    return res.json(); // حالة نجاح (200-299)
+                }
+                
+                // حالة فشل (400, 500): نحاول قراءة رسالة الخطأ
+                return res.json().then(errorData => {
+                    let errorMsg = "حدث خطأ غير معروف في الخادم";
+
+                    if (res.status === 400 && errorData.Message) {
+                        // لخطأ Bad Request (مثل Email already registered)
+                        errorMsg = errorData.Message;
+                    } else if (res.status === 500) {
+                         // لخطأ Internal Server Error
+                         errorMsg = "⚠ فشل في معالجة الطلب (خطأ خادم 500). يرجى المحاولة لاحقاً.";
+                    } else if (errorData.message) {
+                        errorMsg = errorData.message;
+                    }
+
+                    // رمي الخطأ للانتقال إلى كتلة الـ .catch
+                    throw new Error(errorMsg);
+                });
+            })
+            .then(data => {
+                // يتم تنفيذ هذا الجزء فقط عند النجاح (Status 200)
+                console.log("Registration Success:", data);
+                successMessage.style.display='block';
+                // إعادة توجيه بعد 3 ثواني
+                setTimeout(()=>{window.location.href="index.html"},3000); 
+            })
+            .catch(err => {
+                // يتم تنفيذ هذا الجزء في حالة فشل الشبكة أو الخطأ الذي تم رميه في الدالة السابقة
+                const finalErrorMsg = err.message.includes("Failed to fetch") 
+                                    ? "⚠ فشل الاتصال بالخادم. تأكد من تشغيل الـ API بشكل صحيح." 
+                                    : err.message;
+
+                alertError(finalErrorMsg);
+                console.error("Fetch Error:", err);
+                
+                // إعادة الزر لوضعه الطبيعي
+                submitBtn.disabled=false;
+                submitBtn.innerHTML='<i class="fas fa-user-plus"></i> تسجيل';
+            });
+        });
+    </script>
+</body>
+</html>

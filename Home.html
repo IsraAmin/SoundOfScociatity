@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صوت المجتمع - البلاغات المجتمعية</title>
+    <link rel="icon" type="image/png" href="imge/Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0c3a13;
+            --secondary-color: #2ed660;
+            --accent-color: #F18F01;
+            --light-color: #F7F7F7;
+            --dark-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            direction: rtl;
+            padding: 20px;
+        }
+
+        .container {
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: linear-gradient(135deg, #197526, #0d4e26);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .header .date {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        .header .description {
+            margin-top: 15px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .link {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+
+        /* تصميم بطاقات البلاغات - الأساس */
+        .reports-container {
+            display: grid;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            /* عرض 3 أعمدة بشكل افتراضي مع مرونة */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgb(0 0 0 / 10%);
+            transition: transform 0.7s ease;
+            border: 1px solid #f0f0f0;
+            text-align: center;
+            min-height: 1em;
+            /* إزالة العرض الثابت هنا للسماح للـ grid بالتحكم */
+            /* width: 23em; */
+            margin: 0;
+            /* تم إزالة الـ margin ليعتمد على الـ gap */
+            overflow: hidden;
+            width: 100%;
+            /* تأكيد أن البطاقة تملأ مساحة الـ Grid */
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .report-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .report-content {
+            padding: 10px;
+        }
+
+        .report-title {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .report-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .report-description.truncated {
+            max-height: 80px;
+            overflow: hidden;
+        }
+
+        .report-description::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(transparent, white);
+            display: none;
+        }
+
+        .report-description.truncated::after {
+            display: block;
+        }
+
+        .see-more-container {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .see-more-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .see-more-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .report-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .report-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+
+        .action-btn:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        .like-btn:hover {
+            color: #e74c3c;
+        }
+
+        .comment-btn:hover {
+            color: #37d13f;
+        }
+
+        .action-btn.active {
+            font-weight: bold;
+        }
+
+        .like-btn.active {
+            color: #e74c3c;
+            /* لون القلب الأحمر */
+        }
+
+        .comment-btn.active {
+            color: #37d13f;
+        }
+
+        .details-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .details-btn:hover {
+            background-color: #37d13f;
+            transform: translateY(-2px);
+        }
+
+        .comments-count,
+        .likes-count {
+            background-color: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Sidebar and Nav styles remain the same... */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid #eee;
+
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            gap: 5px;
+        }
+
+        .nav-item.active {
+            color: #44cf3f;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        /* القائمة الجانبية */
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 30px;
+            color: beige;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1001;
+            padding: 80px;
+            text-align: right;
+        }
+
+        .sidebar.active {
+            right: 0;
+            text-align: right;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 37, 19, 0.5);
+            z-index: 1000;
+            display: none;
+            text-align: right;
+
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #0c3a13;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar-header h3 {
+            color: #333;
+            margin-bottom: 5px;
+            text-decoration: none;
+        }
+
+        .sidebar-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #333;
+            text-align: right;
+            text-decoration: none;
+        }
+
+        .sidebar-item:hover {
+            background: #f8f9fa;
+        }
+
+        .sidebar-item i {
+            font-size: 18px;
+            color: #0c3a13;
+            width: 25px;
+        }
+
+        /* 💡 استعلامات الوسائط (Media Queries) لجعل البطاقات متجاوبة (Responsive) */
+
+        /* للهواتف (عرض أقل من 768 بكسل) */
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 80px;
+                /* لترك مساحة كافية للشريط السفلي */
+            }
+
+            .reports-container {
+                /* عمود واحد يملأ العرض بالكامل */
+                grid-template-columns: 1fr;
+                margin: 20px 0;
+                gap: 15px;
+            }
+
+            .report-card {
+                /* البطاقة تأخذ عرض الحاوية بالكامل */
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header .date,
+            .header .description {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* للأجهزة اللوحية (عرض من 768 بكسل إلى 1024 بكسل) */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .reports-container {
+                /* عمودان في الأجهزة اللوحية */
+                grid-template-columns: repeat(2, minmax(300px, 1fr));
+            }
+        }
+
+        /* للشاشات الكبيرة (عرض أكبر من 1024 بكسل - يمكن إبقاء الإعداد الافتراضي) */
+        /* @media (min-width: 1025px) {
+            .reports-container {
+                grid-template-columns: repeat(3, minmax(300px, 1fr));
+            }
+        } */
+         .logo{
+            font-size: 20px;
+    text-align: left;
+    justify-content: left;
+    direction: ltr;
+    width: 10%;
+    height: auto;
+    margin-right: 10px;
+    float: left;
+         }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="imge/Logo3.png" class="logo">
+
+            
+            <h1>جميع البلاغات صوت المجتمع</h1>
+            <div class="date">منصة البلاغات المجتمعية السودانية<br>لحل مشاكل المجتمع</div>
+
+            <p class="description">شاركنا مشاكلك المجتمعية لنعمل معًا على إيجاد الحلول المناسبة</p>
+        </div>
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="imge/OIP.jpg" alt="صورة البروفايل" class="sidebar-profile-img">
+                <h3>اسم المستخدم</h3>
+                <p>عضو نشط</p>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-user"></i>
+                <a href="profile.html" class="link"> الملف الشخصي</a>
+
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-cog"></i>
+                <a href="setting.html" class="link">الاعدادات</a>
+
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-info-circle"></i>
+                <a href="about-us.html" class="link"> من نحن </a>
+
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <a href="sign.html" class="link"> تسجيل خروج </a>
+
+
+            </div>
+        </div>
+
+
+        <div class="reports-container">
+        </div>
+    </div>
+    <nav class="bottom-nav">
+        <a href="Home.html" class="nav-item">
+
+            <i class="fas fa-home"></i>
+            <span> الرئيسية </span>
+        </a>
+        <a href="new-comminiqe.html" class="nav-item ">
+            <i class="fas fa-plus-circle"></i>
+            <span>بلاغ جديد</span>
+        </a>
+        <a href="project.html" class="nav-item">
+            <i class="fas fa-map"></i>
+            <span> المشاريع المنفذة </span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>ملفي</span>
+        </a>
+    </nav>
+
+
+
+    <script>
+        // Sidebar Toggle Function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Function to handle truncation logic (عرض المزيد/أقل)
+        function checkTruncation(card) {
+            const description = card.querySelector('.report-description');
+            const seeMoreContainer = card.querySelector('.see-more-container');
+            const seeMoreBtn = card.querySelector('.see-more-btn');
+
+            if (description && seeMoreContainer && seeMoreBtn) {
+                // هنا يجب مقارنة ارتفاع النص الفعلي بارتفاع معين، لكن بما أنك تستخدم خاصية
+                // "truncated" على الأوصاف الطويلة، سنفترض أن 80 بكسل هو الحد الفاصل
+                // إذا كان النص طويلاً بما يكفي، يجب إظهار زر "عرض المزيد"
+                const maxVisibleHeight = 80;
+                // يجب أن يتم وضع وصف البلاغ في `report-description` بدون خاصية `truncated` لتتمكن من قياس ارتفاعه
+                // في دالة createReportCard قمت بإضافة وصف البلاغ بدون truncated، وهذا هو الصحيح:
+                // if (description.scrollHeight > maxVisibleHeight) { ... }
+
+                // للحفاظ على منطق الـ truncate، يجب أن نعتمد على محتواه، لكن الأفضل الاعتماد على الارتفاع:
+                // في هذا السيناريو، سنكتفي بوضع الـ listener إذا كان الـ HTML يتضمن الـ container
+
+                // المنطق الأفضل: فقط قم بإعداد زر "عرض المزيد" إذا كان موجوداً
+                if (seeMoreContainer.style.display !== 'none') {
+                    description.classList.add('truncated');
+                }
+
+                if (!seeMoreBtn.hasClickListener) {
+                    seeMoreBtn.addEventListener('click', function () {
+                        if (description.classList.contains('truncated')) {
+                            description.classList.remove('truncated');
+                            this.innerHTML = '<i class="fas fa-chevron-up"></i> عرض أقل';
+                        } else {
+                            description.classList.add('truncated');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> عرض المزيد';
+                        }
+                    });
+                    seeMoreBtn.hasClickListener = true;
+                }
+            }
+        }
+
+        // 🛑 دالة الإعجاب المحدثة لفحص الـ Token وثبات اللون والعدد 🛑
+        function attachLikeListener(likeBtn) {
+            if (!likeBtn.hasClickListener) {
+                likeBtn.addEventListener('click', function () {
+                    const btn = this;
+                    const countSpan = btn.querySelector('.likes-count');
+                    let count = parseInt(countSpan.textContent) || 0;
+
+                    const reportId = btn.getAttribute('data-report-id');
+                    // 🛑 استخدام 'authData' إذا كنت تستخدم نفس التخزين من دالة التسجيل، أو 'token' إذا كان ملف Sign.html يخزنها بهذا الاسم
+                    const authDataJson = localStorage.getItem('authData'); // افتراض أن التوكن مخزن هنا
+                    let token = null;
+
+                    if (authDataJson) {
+                        try {
+                            const authData = JSON.parse(authDataJson);
+                            token = authData.authToken;
+                        } catch (e) {
+                            // إذا كان 'authData' غير JSON، نجرب جلب 'token' مباشرة
+                            token = localStorage.getItem('token');
+                        }
+                    }
+
+                    // 1. الفحص الإلزامي للـ Token قبل محاولة الإرسال
+                    if (!token) {
+                        alert("⚠️ يجب تسجيل الدخول لتتمكن من الإعجاب. الرجاء تسجيل الدخول والمحاولة مرة أخرى.");
+                        return; // إيقاف العملية
+                    }
+
+                    let isLiking = !btn.classList.contains('active');
+                    const action = isLiking ? 'like' : 'unlike';
+                    const originalCount = count;
+                    const originalActiveStatus = btn.classList.contains('active');
+
+                    // تحديث الواجهة محلياً فوراً (Optimistic Update)
+                    if (isLiking) {
+                        btn.classList.add('active');
+                        countSpan.textContent = count + 1;
+                    } else {
+                        btn.classList.remove('active');
+                        countSpan.textContent = count > 0 ? count - 1 : 0;
+                    }
+
+                    if (!reportId || (reportId && isNaN(reportId))) {
+                        return;
+                    }
+
+                    // 2. إرسال الطلب إلى الخادم
+                    const API_URL = `https://localhost:44303/api/reports/togglelike`;
+
+                    fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}` // 🛑 إرسال الـ Token
+                        },
+                        body: JSON.stringify({ ReportId: parseInt(reportId), Action: action })
+                    })
+                        .then(response => {
+                            // إذا فشلت المصادقة أو التفويض
+                            if (response.status === 401 || response.status === 403) {
+                                localStorage.removeItem('authData'); // مسح التوكن الفاسد (الأفضل استبداله بـ 'token' إذا كنت تخزنها بهذا الاسم)
+                                localStorage.removeItem('token');
+                                throw new Error('Unauthorized - Token expired or invalid.');
+                            }
+                            if (!response.ok) {
+                                throw new Error('Failed to update like status on server.');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            // 3. تأكيد التحديث بالبيانات الجديدة من الخادم (لضمان الدقة)
+                            countSpan.textContent = data.LikesCount;
+                            if (data.UserLiked === true) {
+                                btn.classList.add('active');
+                            } else {
+                                btn.classList.remove('active');
+                            }
+                            console.log(`Like status for ID ${reportId} saved successfully. New Count: ${data.LikesCount}`);
+                        })
+                        .catch(error => {
+                            console.error('Like API Error:', error);
+
+                            // 4. التراجع عن التغيير المحلي إذا فشل الاتصال بالخادم
+                            let alertMessage = "حدث خطأ أثناء حفظ الإعجاب. الرجاء المحاولة مرة أخرى.";
+                            if (error.message.includes('Unauthorized')) {
+                                alertMessage = "❌ فشلت عملية الإعجاب. الرجاء التأكد من تسجيل الدخول وتحديث الصفحة.";
+                            }
+                            alert(alertMessage);
+
+                            // عكس التغيير المحلي
+                            if (originalActiveStatus) {
+                                btn.classList.add('active');
+                            } else {
+                                btn.classList.remove('active');
+                            }
+                            countSpan.textContent = originalCount;
+                        });
+
+                });
+                likeBtn.hasClickListener = true;
+            }
+        }
+
+        // Function to create and return the report card element
+        function createReportCard(report, isNew = false) {
+    const card = document.createElement('div');
+    card.classList.add('report-card');
+    if (isNew) {
+        card.style.border = '2px solid var(--primary-color)';
+        card.style.order = -1;
+    }
+
+    const API_BASE_URL = 'https://localhost:44303/';
+    // 🛑 التعديل هنا: المسار الآن هو Uploads/ فقط 🛑
+    const IMAGE_FOLDER = 'Uploads/'; 
+
+    let imageUrl = null;
+    let imageTag = ''; 
+
+    if (report.ImageUrl) {
+        let rawImageUrl = report.ImageUrl;
+        
+        // 🛑 التعديل الرئيسي: تنظيف رابط الصورة القادم من الخادم 🛑
+        // 1. إزالة أي مسار /Uploads/ أو \Uploads\ من البداية
+        rawImageUrl = rawImageUrl.replace(/^(\/|\\)?(Uploads(\/|\\))*/i, '');
+        // 2. إزالة أي شرطة مائلة تبدأ بها السلسلة
+        rawImageUrl = rawImageUrl.replace(/^(\/|\\)*/, '');
+        // ----------------------------------------------------
+
+        // 3. تحديد الرابط الصحيح (رابط كامل أو تجميعي)
+        if (rawImageUrl.startsWith('http')) {
+            imageUrl = rawImageUrl; 
+        } else {
+            // هنا نضمن دمج API_BASE_URL + IMAGE_FOLDER + اسم الملف النظيف فقط
+            imageUrl = API_BASE_URL + IMAGE_FOLDER + rawImageUrl;
+        }
+
+        // اختبار: طباعة الرابط النهائي للصورة في الكونسول
+        console.log("Final Image URL:", imageUrl); 
+        
+        // 4. إنشاء علامة الصورة HTML
+        imageTag = `<img src="${imageUrl}" alt="صورة البلاغ" class="report-image">`;
+    } 
+
+    const userName = report.UserName || "مستخدم جديد";
+    let createdAtDisplay;
+    try {
+        createdAtDisplay = new Date(report.CreatedAt).toLocaleDateString('ar-EG', {
+            day: 'numeric', month: 'short', year: 'numeric'
+        });
+    } catch {
+        createdAtDisplay = report.CreatedAt || "الآن";
+    }
+
+    const likesCount = report.LikesCount || 0;
+    const commentsCount = report.Comments || 0;
+    const isLiked = report.UserLiked === true ? 'active' : '';
+
+    card.innerHTML = `
+        ${imageTag} 
+        <div class="report-content">
+            <h3 class="report-title">${report.Title || report.Category}</h3>
+            <div class="report-description">
+                ${report.Description}
+            </div>
+            <div class="see-more-container" style="display:${report.Description && report.Description.length > 150 ? 'block' : 'none'};">
+                <button class="see-more-btn">
+                    <i class="fas fa-chevron-down"></i> عرض المزيد
+                </button>
+            </div>
+            <div class="report-meta">
+                <div class="meta-item">
+                    <i class="fas fa-user"></i>
+                    <span>${userName}</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>${createdAtDisplay}</span>
+                </div>
+            </div>
+            <div class="report-actions">
+                <div class="action-buttons">
+                    <button class="action-btn like-btn ${isLiked}" data-report-id="${report.Id}"> 
+                        <i class="fas fa-heart"></i>
+                        <span class="likes-count">${likesCount}</span>
+                    </button>
+                    <a href="detilesof.html?reportId=${report.Id}" class="action-btn comment-btn"> 
+                        <i class="fas fa-comment"></i>
+                        <span class="comments-count">${commentsCount}</span>
+                    </a>
+                </div>
+                <a href="detilesof.html?reportId=${report.Id}" style="text-decoration: none;">
+                    <button class="details-btn">
+                        <i class="fas fa-external-link-alt"></i> تفاصيل البلاغ
+                    </button>
+                </a>
+            </div>
+        </div>
+    `;
+
+    checkTruncation(card);
+    attachLikeListener(card.querySelector('.like-btn'));
+
+    card.addEventListener('click', (event) => {
+        if (event.target.closest('.action-btn') || event.target.closest('.details-btn')) {
+            event.stopPropagation();
+            return;
+        }
+
+        window.location.href = `detilesof.html?reportId=${report.Id}`;
+    });
+
+    return card;
+}
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.querySelector('.reports-container');
+
+            // 1. عرض البلاغ الجديد المخزن في localStorage
+            const newReportJson = localStorage.getItem('newReportToDisplay');
+            let newReportId = null;
+
+            if (newReportJson) {
+                try {
+                    const newReport = JSON.parse(newReportJson);
+                    newReportId = newReport.Id;
+                    const newCard = createReportCard(newReport, true);
+                    container.prepend(newCard);
+                    localStorage.removeItem('newReportToDisplay');
+                } catch (e) {
+                    console.error("Error parsing new report from localStorage:", e);
+                    localStorage.removeItem('newReportToDisplay');
+                }
+            }
+
+            // 2. جلب وعرض جميع البلاغات من الـ API (لم نعد نعتمد على البطاقات الثابتة)
+            fetch('https://localhost:44303/api/reports')
+                .then(response => {
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return response.json();
+                })
+                .then(reports => {
+                    reports.forEach(report => {
+                        // لا تقم بإضافة البلاغ الذي تم عرضه بالفعل كبلاغ جديد (newReport)
+                        if (newReportId && report.Id === newReportId) return;
+
+                        const card = createReportCard(report);
+                        container.appendChild(card);
+                    });
+                }).catch(error => {
+                    console.error('خطأ في جلب البلاغات:', error);
+                    const errorMsg = document.createElement('div');
+                    errorMsg.classList.add('error-message');
+                    errorMsg.textContent = 'تعذر تحميل البلاغات حاليًا. قد تكون هناك مشكلة في الاتصال بالخادم.';
+                    container.appendChild(errorMsg);
+                });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - صوت المجتمع</title>
+        <link rel="icon" type="image/png" href="imge/Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+             background-color: #f8f9fa;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* الهيدر */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            color: #0c3a13;
+            margin-bottom: 8px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* محتوى الإعدادات */
+        .settings-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .settings-section {
+            padding: 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: #0c3a13;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 20px;
+        }
+
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* عناصر الإعدادات */
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .setting-item:hover {
+            background: #e9ecef;
+            border-color: #0c3a13;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 134, 171, 0.2);
+        }
+
+        .setting-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .setting-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8a3753, #2f886a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(46, 134, 171, 0.3);
+        }
+
+        .setting-text {
+            flex: 1;
+        }
+
+        .setting-text h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .setting-text p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* التبديلات */
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-checkbox {
+            display: none;
+        }
+
+        .toggle-label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60px;
+            height: 30px;
+            background: #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-label::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .toggle-checkbox:checked + .toggle-label {
+            background: #0c3a13;
+        }
+
+        .toggle-checkbox:checked + .toggle-label::after {
+            left: 33px;
+        }
+
+        /* الأزرار */
+        .action-button {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #0f3d22, #219a52);
+            color: white;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 18px 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            gap: 6px;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+
+        .nav-item.active {
+            color: #2E86AB;
+            background: rgba(46, 134, 171, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 22px;
+        }
+
+        .nav-item:hover {
+            color: #2E86AB;
+            transform: translateY(-2px);
+        }
+
+        /* تأثيرات للعناصر */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* التمرير السلس */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* تحسين للشاشات الصغيرة */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+                padding-bottom: 90px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .setting-item {
+                padding: 15px;
+            }
+            
+            .setting-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+        }
+          /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top: 1px solid #eee;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            gap: 5px;
+        }
+
+        .nav-item.active {
+            color: #0c3a13;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر -->
+        <div class="header fade-in">
+            <h1>⚙️ الإعدادات</h1>
+            <p>خصص تطبيقك حسب احتياجاتك</p>
+        </div>
+
+        <!-- محتوى الإعدادات -->
+        <div class="settings-content fade-in">
+            <!-- قسم الإشعارات -->
+            <div class="settings-section">
+                <h3 class="section-title">
+                    <i class="fas fa-bell"></i>
+                    الإشعارات
+                </h3>
+                
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-comment-alt"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>إشعارات التعليقات</h4>
+                                <p>إشعارات عند تعليق الآخرين على بلاغاتك</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="comment-notifications" class="toggle-checkbox" checked>
+                            <label for="comment-notifications" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-thumbs-up"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>إشعارات التصويت</h4>
+                                <p>إشعارات عند تصويت الآخرين على بلاغاتك</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="vote-notifications" class="toggle-checkbox" checked>
+                            <label for="vote-notifications" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>إشعارات عامة</h4>
+                                <p>أخبار وتحديثات حول التطبيق والمجتمع</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="general-notifications" class="toggle-checkbox">
+                            <label for="general-notifications" class="toggle-label"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الخصوصية -->
+            <div class="settings-section">
+                <h3 class="section-title">
+                    <i class="fas fa-user-secret"></i>
+                    الخصوصية
+                </h3>
+                
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-eye-slash"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>الحساب المجهول</h4>
+                                <p>إخفاء هويتك عند نشر البلاغات</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="anonymous-mode" class="toggle-checkbox">
+                            <label for="anonymous-mode" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item" onclick="changePassword()">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>تغيير كلمة المرور</h4>
+                                <p>تحديث كلمة المرور الحالية</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-left" style="color: #666;"></i>
+                    </div>
+                    
+                    <div class="setting-item" onclick="showPrivacyPolicy()">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>سياسة الخصوصية</h4>
+                                <p>شروط الاستخدام والخصوصية</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-left" style="color: #666;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المظهر -->
+            <div class="settings-section">
+                <h3 class="section-title">
+                    <i class="fas fa-palette"></i>
+                    المظهر
+                </h3>
+                
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>الوضع الليلي</h4>
+                                <p>تبديل إلى المظهر الداكن</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="dark-mode" class="toggle-checkbox">
+                            <label for="dark-mode" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item" onclick="changeLanguage()">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="setting-text">
+                                <h4>اللغة</h4>
+                                <p>العربية / English</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-left" style="color: #666;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="settings-section">
+                <button class="action-button save-btn" onclick="saveSettings()">
+                    <i class="fas fa-save"></i>
+                    حفظ الإعدادات
+                </button>
+                <a href="sign.html" style="text-decoration: none;">
+                <button class="action-button logout-btn" >
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+     <nav class="bottom-nav">
+         <a href="Home.html" class="nav-item">
+            
+            <i class="fas fa-home"></i>
+            <span> الرئيسية </span>
+        </a>
+         <a href="new-comminiqe.html" class="nav-item ">
+            <i class="fas fa-plus-circle"></i>
+            <span>بلاغ جديد</span>
+        </a>
+        <a href="project.html" class="nav-item">
+            <i class="fas fa-map"></i>
+            <span> المشاريع المنفذة </span>
+        </a>
+         <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>ملفي</span>
+        </a>
+         
+       
+    </nav>
+
+    <script>
+        // تأثيرات عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.setting-item');
+            items.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // تغيير كلمة المرور
+        function changePassword() {
+            const newPassword = prompt('🔐 أدخل كلمة المرور الجديدة:');
+            if (newPassword && newPassword.length >= 6) {
+                alert('✅ تم تغيير كلمة المرور بنجاح');
+            } else if (newPassword) {
+                alert('❌ كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+            }
+        }
+
+        // سياسة الخصوصية
+        function showPrivacyPolicy() {
+            alert('📄 سياسة الخصوصية\n\nسيتم فتح صفحة سياسة الخصوصية قريباً...');
+        }
+
+        // تغيير اللغة
+        function changeLanguage() {
+            alert('🌐 إعدادات اللغة\n\nخيارات اللغة ستكون متاحة قريباً...');
+        }
+
+        // حفظ الإعدادات
+        function saveSettings() {
+            // جمع الإعدادات
+            const settings = {
+                commentNotifications: document.getElementById('comment-notifications').checked,
+                voteNotifications: document.getElementById('vote-notifications').checked,
+                generalNotifications: document.getElementById('general-notifications').checked,
+                anonymousMode: document.getElementById('anonymous-mode').checked,
+                darkMode: document.getElementById('dark-mode').checked
+            };
+            
+            // حفظ في localStorage
+            localStorage.setItem('appSettings', JSON.stringify(settings));
+            
+            // رسالة نجاح
+            alert('✅ تم حفظ الإعدادات بنجاح');
+        }
+
+        // تحميل الإعدادات المحفوظة
+        function loadSettings() {
+            const savedSettings = localStorage.getItem('appSettings');
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                document.getElementById('comment-notifications').checked = settings.commentNotifications;
+                document.getElementById('vote-notifications').checked = settings.voteNotifications;
+                document.getElementById('general-notifications').checked = settings.generalNotifications;
+                document.getElementById('anonymous-mode').checked = settings.anonymousMode;
+                document.getElementById('dark-mode').checked = settings.darkMode;
+            }
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            if (confirm('🚪 هل تريد تسجيل الخروج؟')) {
+                // مسح البيانات المحفوظة
+                localStorage.removeItem('userData');
+                localStorage.removeItem('appSettings');
+                
+                // رسالة وداع
+                alert('👋 تم تسجيل الخروج بنجاح\nنراكم قريباً!');
+                
+                // الانتقال لصفحة تسجيل الدخول
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // تحميل الإعدادات عند فتح الصفحة
+        window.addEventListener('load', loadSettings);
+
+        // تأثيرات عند التمرير
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            document.body.style.backgroundPosition = `0px ${rate}px`;
+        });
+    </script>
+</body>
+</html>

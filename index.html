@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صوت المجتمع - تسجيل الدخول</title>
+        <link rel="icon" type="image/png" href="imge/Logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0c3a13;
+            --secondary-color: #599b6a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { height: 100vh; display: flex; }
+        .left-section { flex: 1; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; padding: 40px; text-align: center; }
+        .logo { font-size: 2.5rem; font-weight: bold; margin-bottom: 20px; }
+        .slogan { font-size: 1.2rem; opacity: 0.9; max-width: 400px; }
+        .right-section { flex: 1; display: flex; justify-content: center; align-items: center; background: white; padding: 40px; }
+        .login-container { width: 100%; max-width: 400px; }
+        .login-header { text-align: center; margin-bottom: 40px; }
+        .login-header h1 { color: var(--primary-color); font-size: 28px; margin-bottom: 10px; }
+        .login-header p { opacity: 0.7; }
+        .form-group { margin-bottom: 25px; position: relative; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input { width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: all 0.3s; }
+        .form-group input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(46, 134, 171, 0.1); }
+        .options-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .remember-me { display: flex; align-items: center; }
+        .remember-me input { margin-left: 8px; }
+        .forgot-password { color: var(--primary-color); text-decoration: none; font-weight: 500; }
+        .login-btn { width: 100%; padding: 15px; background: var(--primary-color); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition:  0.7s; }
+        .login-btn:hover { background: var(--secondary-color); transform: scale(1.02); }
+        .login-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        .signup-link { text-align: center; margin-top: 30px; }
+        .signup-link a { color :#599b6a; text-decoration: none; font-weight: 500; }
+        .error-message { font-size: 14px; margin-top: 5px; text-align: center; padding: 10px; border-radius: 5px; display: none; margin-bottom: 20px; }
+        .error-message.alert-error { color: #e74c3c; border: 1px solid #e74c3c; background-color: #fcebeb; }
+        .error-message.alert-success { color: #155724; border: 1px solid #c3e6cb; background-color: #d4edda; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .left-section { padding: 30px 20px; min-height: 200px; }
+            .right-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="left-section">
+        <div></div>
+        <div class="logo">صوت المجتمع</div>
+        <div class="slogan">
+            "مكان واحد لتغيير مجتمعك للأفضل. شارك بلاغاتك واقتراحاتك وساهم في صنع التغيير"
+        </div>
+    </div>
+
+    <div class="right-section">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>مرحبا بك</h1>
+                <p>سجل الدخول لمتابعة مساهمتك في المجتمع</p>
+            </div>
+            
+            <div class="error-message alert-error" id="alertErrorBox"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">رقم الهاتف أو البريد الإلكتروني</label>
+                    <input type="text" id="username" placeholder="أدخل رقم الهاتف أو البريد الإلكتروني" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                
+                <div class="options-row">
+                    <div class="remember-me">
+                        <input type="checkbox" id="anonymous">
+                        <label for="anonymous">تسجيل دخول مجهول</label>
+                    </div>
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">تسجيل الدخول</button>
+                
+                <div class="signup-link">
+                    <p>ليس لديك حساب؟ <a href="new-account.html">سجل الآن</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const API_LOGIN_ENDPOINT = "https://localhost:44303/api/users/login"; 
+        const HOME_PAGE_URL = "Home.html"; 
+        const REDIRECT_DELAY_MS = 3000; 
+
+        const loginForm = document.getElementById('login-form');
+        const loginBtn = document.getElementById('loginBtn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const alertErrorBox = document.getElementById('alertErrorBox');
+
+        function alertError(msg){
+            alertErrorBox.classList.remove('alert-success');
+            alertErrorBox.classList.add('alert-error');
+            alertErrorBox.innerText = msg;
+            alertErrorBox.style.display = 'block';
+            setTimeout(()=>{alertErrorBox.style.display = 'none';}, 5000); 
+        }
+        
+        function alertSuccess(msg){
+            alertErrorBox.classList.remove('alert-error');
+            alertErrorBox.classList.add('alert-success');
+            alertErrorBox.innerText = msg;
+            alertErrorBox.style.display = 'block';
+        }
+
+        function validateForm(){
+            if(usernameInput.value.trim() === ""){
+                alertError("الرجاء إدخال رقم الهاتف أو البريد الإلكتروني.");
+                return false;
+            }
+            if(passwordInput.value.length < 8){
+                alertError("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
+                return false;
+            }
+            return true;
+        }
+
+        loginForm.addEventListener('submit', function(e){
+            e.preventDefault(); 
+            
+            if(!validateForm()) return;
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تسجيل الدخول...';
+
+            const userData = {
+                Email: usernameInput.value.trim(), 
+                Password: passwordInput.value
+            };
+
+            fetch(API_LOGIN_ENDPOINT,{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(userData)
+            })
+            .then(res => {
+                if (res.ok) {
+                    return res.json(); 
+                }
+                
+                return res.json().then(errorData => {
+                    let errorMsg = "حدث خطأ غير معروف في الخادم";
+                    if (errorData.message) {
+                        errorMsg = errorData.message;
+                    }
+                    throw new Error(errorMsg); 
+                });
+            })
+            .then(data => {
+                console.log("Login Success:", data);
+                
+                // ✅ حفظ التوكن ومعرف المستخدم داخل authData ككائن واحد
+if (data.token && data.userId) {
+    const authData = {
+        authToken: data.token,
+        currentUserId: data.userId
+    };
+    localStorage.setItem("authData", JSON.stringify(authData));
+    console.log("✅ authData saved to localStorage:", authData);
+} else {
+    console.warn("⚠️ لم يتم استلام token أو userId من الـ API");
+}
+
+
+                alertSuccess("✅ تم تسجيل الدخول بنجاح! جاري التوجيه...");
+                setTimeout(() => {
+                    window.location.href = HOME_PAGE_URL;
+                }, REDIRECT_DELAY_MS);
+
+            })
+            .catch(err => {
+                const finalErrorMsg = err.message.includes("Failed to fetch") 
+                                    ? "⚠ فشل الاتصال بالخادم. تأكد من تشغيل الـ API بشكل صحيح." 
+                                    : err.message;
+
+                alertError(finalErrorMsg);
+                console.error("Fetch Error:", err);
+                
+                loginBtn.disabled=false;
+                loginBtn.innerHTML='تسجيل الدخول';
+            });
+        });
+    </script>
+</body>
+</html>
